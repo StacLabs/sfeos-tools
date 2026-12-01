@@ -6,6 +6,14 @@ The format is (loosely) based on [Keep a Changelog](http://keepachangelog.com/) 
 
 ## [Unreleased]
 
+### Changed
+
+- Switched development tooling and CI to [uv](https://docs.astral.sh/uv/): added `uv.lock` for reproducible dependency resolution, isolated `.venv` development environment (`uv sync --extra dev`), and updated the CI/CD and publish workflows to use `uv sync --locked`, `uv build` and `uv publish`. End-user installation via `pip` is unchanged.
+
+### Removed
+
+- Dropped Python 3.9 support (EOL October 2025; no longer available on GitHub Actions runners). Minimum supported version is now Python 3.10.
+
 ## [v0.8.1] - 2026-11-06
 
 ### Fixed

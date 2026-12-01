@@ -553,21 +553,21 @@ The viewer will automatically open in your default web browser. Press `Ctrl+C` i
 
 ## Development
 
-To develop sfeos-tools locally:
+To develop sfeos-tools locally (uses [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-# Install in editable mode with dev dependencies
-pip install -e ./sfeos_tools[dev]
+# Create the virtual environment and install dev dependencies
+uv sync --extra dev
 
 # Run the CLI
-sfeos-tools --help
+uv run sfeos-tools --help
 
 # Run tests
-pytest
+uv run pytest
 
 # Format code
-pre-commit install
-pre-commit run --all-files
+uvx pre-commit install
+uvx pre-commit run --all-files
 ```
 
 ## License
