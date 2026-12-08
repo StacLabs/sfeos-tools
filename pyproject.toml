@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sfeos-tools"
-version = "0.8.1"
+version = "0.9.0"
 description = "CLI tools for managing stac-fastapi-elasticsearch-opensearch deployments"
 readme = "README.md"
 authors = [
@@ -64,6 +64,11 @@ viewer = [
     "streamlit-folium>=0.15.0",
     "pillow>=9.0.0",
 ]
+export = [
+    "geopandas>=0.14.0",
+    "pyarrow>=14.0.0",
+    "pyogrio>=0.8.0",
+]
 all = [
     "stac-fastapi-elasticsearch>=6.6.0",
     "stac-fastapi-opensearch>=6.6.0",
@@ -73,10 +78,17 @@ all = [
     "folium>=0.14.0",
     "streamlit-folium>=0.15.0",
     "pillow>=9.0.0",
+    "geopandas>=0.14.0",
+    "pyarrow>=14.0.0",
+    "pyogrio>=0.8.0",
 ]
 dev = [
     "stac-fastapi-elasticsearch>=6.6.0",
     "stac-fastapi-opensearch>=6.6.0",
+    # Export inspection dependencies
+    "geopandas>=0.14.0",
+    "pyarrow>=14.0.0",
+    "pyogrio>=0.8.0",
     # Viewer dependencies
     "streamlit>=1.28.0",
     "folium>=0.14.0",

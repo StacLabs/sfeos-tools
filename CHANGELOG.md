@@ -6,6 +6,12 @@ The format is (loosely) based on [Keep a Changelog](http://keepachangelog.com/) 
 
 ## [Unreleased]
 
+## [v0.9.0] - 2026-12-08
+
+### Added
+
+- `inspect-export` command: inspects files produced by the SFEOS `?f=` export endpoint (GeoParquet `.parquet`, FlatGeobuf `.fgb`, GeoJSON-seq `.ndjson`). Prints row count, CRS, geometry types, total bounds and column dtypes plus a row sample, via geopandas. Optional `--head`, `--columns` and `--full` flags; requires the new `export` extra (`pip install 'sfeos-tools[export]'`, also included in `[all]`).
+
 ### Changed
 
 - Switched development tooling and CI to [uv](https://docs.astral.sh/uv/): added `uv.lock` for reproducible dependency resolution, isolated `.venv` development environment (`uv sync --extra dev`), and updated the CI/CD and publish workflows to use `uv sync --locked`, `uv build` and `uv publish`. End-user installation via `pip` is unchanged.
@@ -113,7 +119,8 @@ The format is (loosely) based on [Keep a Changelog](http://keepachangelog.com/) 
 
 - Initial release
 
-[Unreleased]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.8.1...main
+[Unreleased]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.9.0...main
+[v0.9.0]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.8.1...v0.9.0
 [v0.8.1]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.8.0...v0.8.1
 [v0.8.0]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.7.0...v0.8.0
 [v0.7.0]: https://github.com/healy-hyperspatial/sfeos-tools/compare/v0.6.0...v0.7.0

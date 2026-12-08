@@ -50,6 +50,7 @@ from .cli_options import (
 )
 from .data_loader import load_items
 from .graph_visualization import enhance_html_with_legend, get_layout_options
+from .inspect_export import run_inspect_export
 from .reindex import run as unified_reindex_run
 
 logging.basicConfig(level=logging.INFO)
@@ -542,7 +543,9 @@ def crawl_graph(
             dag.add_node(catalog["id"], type="Catalog")
 
     except requests.exceptions.RequestException as e:
-        click.echo(click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red"))
+        click.echo(
+            click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red")
+        )
         sys.exit(1)
 
     with click.progressbar(
@@ -715,7 +718,9 @@ def visualize_graph(
             )
 
     except requests.exceptions.RequestException as e:
-        click.echo(click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red"))
+        click.echo(
+            click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red")
+        )
         sys.exit(1)
 
     with click.progressbar(
@@ -847,6 +852,34 @@ def visualize_graph(
             fg="green",
         )
     )
+
+
+@cli.command("inspect-export")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False))
+@click.option("-n", "--head", default=5, show_default=True, help="Rows to print.")
+@click.option(
+    "--columns", "show_columns", is_flag=True, help="List columns and dtypes only."
+)
+@click.option(
+    "--full",
+    is_flag=True,
+    help="Print all rows and include the nested properties/assets/links columns.",
+)
+def inspect_export(path: str, head: int, show_columns: bool, full: bool) -> None:
+    """Inspect a file produced by the SFEOS `?f=` export endpoint.
+
+    Reads GeoParquet (.parquet), FlatGeobuf (.fgb) and GeoJSON-seq (.ndjson)
+    exports and prints a summary — row count, CRS, geometry types, columns —
+    plus a sample of rows.
+
+    Requires the `export` extra: pip install 'sfeos-tools[export]'
+
+    Examples:
+        sfeos-tools inspect-export items.parquet
+        sfeos-tools inspect-export items.ndjson --head 20
+        sfeos-tools inspect-export items.fgb --columns
+    """
+    run_inspect_export(path, head, show_columns, full)
 
 
 if __name__ == "__main__":

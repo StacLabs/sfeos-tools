@@ -34,6 +34,7 @@ CLI tools for managing [stac-fastapi-elasticsearch-opensearch](https://github.co
   - [crawl-graph](#crawl-graph)
   - [visualize-graph](#visualize-graph)
   - [viewer](#viewer)
+  - [inspect-export](#inspect-export)
 - [Development](#development)
 - [License](#license)
 
@@ -100,9 +101,17 @@ Or for local development:
 pip install -e sfeos_tools[viewer]
 ```
 
+### For Export Inspection
+
+To inspect files produced by the SFEOS `?f=` export endpoint (GeoParquet, FlatGeobuf, NDJSON):
+
+```bash
+pip install sfeos-tools[export]
+```
+
 ### For All Features
 
-To install all optional dependencies (Elasticsearch, OpenSearch, Crawler, Visualizer, and Viewer):
+To install all optional dependencies (Elasticsearch, OpenSearch, Crawler, Visualizer, Viewer, and Export):
 
 ```bash
 pip install sfeos-tools[all]
@@ -550,6 +559,37 @@ sfeos-tools viewer --stac-url http://localhost:8080 --port 8502
 ```
 
 The viewer will automatically open in your default web browser. Press `Ctrl+C` in the terminal to stop the viewer.
+
+### inspect-export
+
+Inspect a file produced by the SFEOS `?f=` export endpoint (GeoParquet `.parquet`, FlatGeobuf `.fgb`, GeoJSON-seq `.ndjson`). Prints a summary — row count, CRS, geometry types, total bounds, column dtypes — plus a sample of rows.
+
+```bash
+sfeos-tools inspect-export <file> [options]
+```
+
+Options:
+- `-n`, `--head`: number of rows to print (default: 5)
+- `--columns`: list columns and dtypes only
+- `--full`: print all rows, including the nested `properties`/`assets`/`links` columns (dropped from the default preview for readability)
+
+**Requirements:**
+
+```bash
+pip install sfeos-tools[export]
+```
+
+Examples:
+```bash
+# Summarize a GeoParquet export and print the first 5 rows
+sfeos-tools inspect-export items.parquet
+
+# Print 20 rows of an NDJSON export
+sfeos-tools inspect-export items.ndjson --head 20
+
+# Schema only
+sfeos-tools inspect-export items.fgb --columns
+```
 
 ## Development
 
