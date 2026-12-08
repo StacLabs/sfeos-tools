@@ -543,9 +543,7 @@ def crawl_graph(
             dag.add_node(catalog["id"], type="Catalog")
 
     except requests.exceptions.RequestException as e:
-        click.echo(
-            click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red")
-        )
+        click.echo(click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red"))
         sys.exit(1)
 
     with click.progressbar(
@@ -718,9 +716,7 @@ def visualize_graph(
             )
 
     except requests.exceptions.RequestException as e:
-        click.echo(
-            click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red")
-        )
+        click.echo(click.style(f"❌ Failed to reach {catalogs_endpoint}: {e}", fg="red"))
         sys.exit(1)
 
     with click.progressbar(
